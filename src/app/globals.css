@@ -1,0 +1,305 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Semantic tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--ring);
+
+  /* OGIP 2027 PDF Brand Palette */
+  --color-ogip-plum-deep: #240d30;
+  --color-ogip-plum: #3b184b;
+  --color-ogip-plum-mid: #4a1d5c;
+  --color-ogip-magenta: #8e3b63;
+  --color-ogip-rose: #b85a72;
+  --color-ogip-gold: #f2a359;
+  --color-ogip-gold-soft: #f5b77e;
+  --color-ogip-gold-deep: #d47b34;
+  --color-ogip-blush: #faf4f6;
+  --color-ogip-blush-soft: #f3e6ec;
+  --color-ogip-blush-border: #e3cfd8;
+  --color-ogip-ocean: #2b3a67;
+  --color-ogip-ocean-deep: #1a2342;
+
+  /* Radii */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-editorial: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #faf4f6;
+  --foreground: #240d30;
+  --card: #ffffff;
+  --card-foreground: #240d30;
+  --primary: #3b184b;
+  --primary-foreground: #faf4f6;
+  --secondary: #f3e6ec;
+  --muted: #f3e6ec;
+  --muted-foreground: #5f446b;
+  --accent: #f2a359;
+  --accent-foreground: #240d30;
+  --border: #e3cfd8;
+  --ring: #8e3b63;
+  --destructive: #b91c1c;
+}
+
+.dark {
+  --background: #1b0a24;
+  --foreground: #faf4f6;
+  --card: #291136;
+  --card-foreground: #faf4f6;
+  --primary: #f2a359;
+  --primary-foreground: #240d30;
+  --secondary: #3b184b;
+  --muted: #341642;
+  --muted-foreground: #d8c2ce;
+  --accent: #b85a72;
+  --accent-foreground: #faf4f6;
+  --border: #522963;
+  --ring: #f2a359;
+  --destructive: #ff8a8a;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: clip;
+  }
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled),
+  a {
+    cursor: pointer;
+  }
+}
+
+/* ============================================================
+   OGIP 2027 Geometric Facet Pattern (Inspired by PDF Pages 2-8)
+   ============================================================ */
+.ogip-facet-bg {
+  background-color: #faf4f6;
+  background-image:
+    linear-gradient(135deg, rgba(142, 59, 99, 0.045) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(59, 24, 75, 0.04) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(242, 163, 89, 0.045) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(184, 90, 114, 0.035) 25%, #faf4f6 25%);
+  background-position: 40px 0, 40px 0, 0 0, 0 0;
+  background-size: 80px 80px;
+}
+
+.ogip-plum-facet-bg {
+  background-color: #3b184b;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(184, 90, 114, 0.34), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 85% 90%, rgba(242, 163, 89, 0.16), transparent 60%),
+    linear-gradient(155deg, #240d30 0%, #3b184b 48%, #4a1d5c 100%);
+}
+
+/* ============================================================
+   Hero & Footer Offshore Dusk Choreography (Clean-Room OGIP 2027)
+   ============================================================ */
+@keyframes ogip-sun-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 0.92;
+  }
+}
+
+@keyframes ogip-flare-flicker {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+    opacity: 0.95;
+  }
+  35% {
+    transform: scale(1.12, 1.18) translateY(-2px);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.92, 0.96) translateY(1px);
+    opacity: 0.85;
+  }
+}
+
+@keyframes ogip-wave-drift-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-24px, 3px, 0);
+  }
+}
+
+@keyframes ogip-wave-drift-mid {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(20px, -2px, 0);
+  }
+}
+
+@keyframes ogip-wave-drift-fast {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-16px, 2px, 0);
+  }
+}
+
+@keyframes ogip-rig-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(0.45deg);
+  }
+}
+
+@keyframes ogip-beacon-blink {
+  0%, 82%, 100% {
+    opacity: 0.35;
+  }
+  88%, 94% {
+    opacity: 1;
+  }
+}
+
+@keyframes ogip-cloud-glide {
+  0% {
+    transform: translate3d(-30px, 0, 0);
+  }
+  50% {
+    transform: translate3d(30px, -4px, 0);
+  }
+  100% {
+    transform: translate3d(-30px, 0, 0);
+  }
+}
+
+@keyframes ogip-bird-glide {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(28px, -10px, 0);
+  }
+}
+
+@keyframes ogip-rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-ogip-sun {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ogip-sun-pulse 8s ease-in-out infinite;
+}
+
+.animate-ogip-flare {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: ogip-flare-flicker 2.4s ease-in-out infinite;
+}
+
+.animate-ogip-wave-slow {
+  animation: ogip-wave-drift-slow 11s ease-in-out infinite;
+}
+
+.animate-ogip-wave-mid {
+  animation: ogip-wave-drift-mid 8.5s ease-in-out infinite;
+}
+
+.animate-ogip-wave-fast {
+  animation: ogip-wave-drift-fast 6.5s ease-in-out infinite;
+}
+
+.animate-ogip-rig {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: ogip-rig-sway 9s ease-in-out infinite;
+}
+
+.animate-ogip-beacon {
+  animation: ogip-beacon-blink 3.6s ease-in-out infinite;
+}
+
+.animate-ogip-cloud {
+  animation: ogip-cloud-glide 24s ease-in-out infinite;
+}
+
+.animate-ogip-bird {
+  animation: ogip-bird-glide 14s ease-in-out infinite;
+}
+
+.animate-ogip-rise {
+  animation: ogip-rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ogip-sun,
+  .animate-ogip-flare,
+  .animate-ogip-wave-slow,
+  .animate-ogip-wave-mid,
+  .animate-ogip-wave-fast,
+  .animate-ogip-rig,
+  .animate-ogip-beacon,
+  .animate-ogip-cloud,
+  .animate-ogip-bird,
+  .animate-ogip-rise {
+    animation: none !important;
+    transform: none !important;
+  }
+}

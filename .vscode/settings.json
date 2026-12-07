@@ -2,5 +2,10 @@
   "chat.useAgentSkills": true,
   "chat.agentSkillsLocations": {
     ".agents/skills": true
+  },
+  "terminal.integrated.defaultProfile.windows": "Command Prompt",
+  "terminal.integrated.env.windows": {
+    "PHP_INI_SCAN_DIR": ";C:\\Web\\.php-conf",
+    "PATH": "C:\\Users\\santo\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\\Web\\.mariadb\\bin;C:\\Program Files\\nodejs;${env:PATH}"
   }
 }

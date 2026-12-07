@@ -1,7 +1,0 @@
-{
-  "id": "ogip-2027",
-  "name": "OGIP 2027",
-  "description": "Oil & Gas Intellectual Parade 2027 — Rise Beyond. International oil, gas, and geothermal student competitions & events hosted by Petroleum Engineering UPN \"Veteran\" Yogyakarta.",
-  "baseVersion": "0.1.0",
-  "database": "postgresql"
-}

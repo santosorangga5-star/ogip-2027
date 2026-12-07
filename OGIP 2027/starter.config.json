@@ -1,7 +1,0 @@
-{
-  "id": "ogip-2027",
-  "name": "OGIP 2027",
-  "description": "Portal Pendaftaran & Pembayaran Lomba Oil and Gas Intellectual Parade 2027 — HMTM UPN Veteran Yogyakarta.",
-  "baseVersion": "0.1.0",
-  "database": "postgresql"
-}

@@ -1,6 +1,0 @@
-{
-  "chat.useAgentSkills": true,
-  "chat.agentSkillsLocations": {
-    ".agents/skills": true
-  }
-}
